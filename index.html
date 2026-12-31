@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX — Formula Life</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">A</span><b>APEX</b><small>DRIVER LIFE</small></div>
+      <div class="season-strip">
+        <button class="nav-arrow" id="prevRace">‹</button>
+        <div><small>RACE WEEK</small><strong id="raceName">JAPANESE GP</strong></div>
+        <button class="nav-arrow" id="nextRace">›</button>
+      </div>
+      <div class="top-actions">
+        <div class="energy"><span>ENERGY</span><b id="energyValue">82</b></div>
+        <button class="icon-button" id="soundBtn" aria-label="Toggle sound">♪</button>
+        <button class="avatar" id="avatarBtn" aria-label="Profile">JA</button>
+      </div>
+    </header>
+
+    <section class="dashboard">
+      <aside class="left-column">
+        <article class="card driver-card">
+          <div class="card-label">DRIVER</div>
+          <div class="driver-head">
+            <div class="helmet" aria-hidden="true"><span></span></div>
+            <div><h2 id="driverName">Jules Arden</h2><p>PROSPECT • #27</p></div>
+          </div>
+          <div class="rank-row"><span>SEASON RANK</span><strong id="rankValue">7</strong></div>
+          <div class="rank-track"><i id="rankProgress"></i></div>
+        </article>
+
+        <article class="card stats-card">
+          <div class="card-label">CONDITION</div>
+          <div class="stat-row"><span>Fitness</span><div class="meter"><i id="fitnessBar"></i></div><b id="fitnessValue">71%</b></div>
+          <div class="stat-row"><span>Focus</span><div class="meter"><i id="focusBar"></i></div><b id="focusValue">64%</b></div>
+          <div class="stat-row"><span>Morale</span><div class="meter"><i id="moraleBar"></i></div><b id="moraleValue">88%</b></div>
+        </article>
+      </aside>
+
+      <section class="center-stage">
+        <div class="hero">
+          <div class="hero-bg">
+            <div class="sky"><i></i><i></i><i></i></div>
+            <div class="mountains"></div>
+            <div class="grandstand"><span></span><span></span><span></span><span></span></div>
+            <div class="track">
+              <div class="rumble one"></div><div class="rumble two"></div>
+              <div class="car">
+                <div class="rear-wing"></div><div class="body"></div><div class="cockpit"></div>
+                <div class="front-wing"></div><div class="wheel left"></div><div class="wheel right"></div>
+              </div>
+            </div>
+          </div>
+          <div class="week-info">
+            <small>ROUND <b id="roundNum">04</b></small>
+            <h1 id="circuitName">SUZUKA</h1>
+            <p id="raceDate">APR 21 — 23</p>
+          </div>
+          <div class="weather"><span>◒</span><b id="weatherTemp">18°</b><small id="weatherText">DRY</small></div>
+        </div>
+
+        <div class="schedule">
+          <button class="schedule-item active" data-phase="Practice 1"><span>FRI</span><b>Practice 1</b><small>10:00</small><i></i></button>
+          <button class="schedule-item" data-phase="Practice 2"><span>FRI</span><b>Practice 2</b><small>14:30</small><i></i></button>
+          <button class="schedule-item" data-phase="Qualifying"><span>SAT</span><b>Qualifying</b><small>15:00</small><i></i></button>
+          <button class="schedule-item" data-phase="Race"><span>SUN</span><b>Race</b><small>14:00</small><i></i></button>
+        </div>
+      </section>
+
+      <aside class="right-column">
+        <article class="card objectives-card">
+          <div class="card-label">OBJECTIVES <button id="resetBtn">RESET</button></div>
+          <label class="objective"><input type="checkbox" id="obj1"><span></span><div><b>Finish practice run</b><small>+120 XP</small></div></label>
+          <label class="objective"><input type="checkbox" id="obj2"><span></span><div><b>Complete setup exercise</b><small>+80 XP</small></div></label>
+          <label class="objective"><input type="checkbox" id="obj3"><span></span><div><b>Post 2 media answers</b><small>+50 reputation</small></div></label>
+        </article>
+
+        <article class="card feed-card">
+          <div class="card-label">PADDOCK FEED</div>
+          <div id="feed" class="feed">
+            <p><i class="blue"></i><span><b>Team</b> Long-run pace is looking strong.</span><small>12m</small></p>
+            <p><i class="orange"></i><span><b>Media</b> Interview request from Apex TV.</span><small>28m</small></p>
+            <p><i class="green"></i><span><b>Coach</b> Brake bias will be key tonight.</span><small>1h</small></p>
+          </div>
+        </article>
+      </aside>
+    </section>
+
+    <footer class="bottom-bar">
+      <div class="career-progress"><small>CAREER XP</small><strong id="xpValue">1,840</strong><div><i id="xpBar"></i></div></div>
+      <button class="primary-btn" id="startBtn"><span>START SESSION</span><b>›</b></button>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <div class="modal" id="sessionModal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="close" id="closeModal">×</button>
+      <small>DRIVER BRIEFING</small>
+      <h2 id="modalPhase">Practice 1</h2>
+      <p id="modalCopy">Choose how to approach the session. Your decision affects fitness, focus and race pace.</p>
+      <div class="choices">
+        <button data-choice="push"><span>↗</span><div><b>Push for pace</b><small>High risk • High reward</small></div></button>
+        <button data-choice="balanced"><span>◆</span><div><b>Balanced run</b><small>Steady pace • Low fatigue</small></div></button>
+        <button data-choice="learn"><span>◎</span><div><b>Learn setup</b><small>Build car confidence</small></div></button>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
